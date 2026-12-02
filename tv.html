@@ -711,46 +711,6 @@
       box-shadow:var(--shadow2);
     }
 
-    .panel-head{
-      padding:12px 14px;
-
-      display:flex;
-      justify-content:space-between;
-      align-items:flex-end;
-      gap:14px;
-
-      border-bottom:1px solid var(--line2);
-
-      background:
-        linear-gradient(
-          180deg,
-          rgba(11,11,12,.018),
-          transparent
-        );
-    }
-
-    .panel-head .left b{
-      display:block;
-
-      font-size:12px;
-      letter-spacing:1.2px;
-      text-transform:uppercase;
-      color:var(--muted);
-    }
-
-    .panel-head .left span{
-      display:block;
-      margin-top:6px;
-
-      font-size:13px;
-      color:var(--muted);
-    }
-
-    .count-label{
-      font-size:12px;
-      color:var(--muted);
-    }
-
     .panel-body{
       padding:12px 14px 14px;
     }
@@ -787,36 +747,6 @@
     .searchline:focus{
       border-color:rgba(240,32,0,.40);
       box-shadow:0 0 0 3px rgba(240,32,0,.07);
-    }
-
-    .chips{
-      display:flex;
-      flex-wrap:wrap;
-      justify-content:flex-end;
-      gap:8px;
-    }
-
-    .chip{
-      padding:8px 10px;
-
-      border-radius:999px;
-      border:1px solid var(--line2);
-
-      background:var(--paper);
-      color:var(--muted);
-
-      font-size:12px;
-      cursor:pointer;
-      user-select:none;
-      white-space:nowrap;
-    }
-
-    .chip.active{
-      color:var(--ink);
-      font-weight:900;
-
-      border-color:rgba(240,32,0,.22);
-      background:rgba(240,32,0,.05);
     }
 
     /* =========================
@@ -1109,9 +1039,6 @@
         grid-column:span 6;
       }
 
-      .chips{
-        justify-content:flex-start;
-      }
     }
 
     @media (max-width:720px){
@@ -1168,14 +1095,6 @@
       }
 
       /*
-       * Убираем слова:
-       * «Каталог», «Обновлено» и количество материалов.
-       */
-      .panel-head{
-        display:none;
-      }
-
-      /*
        * Убираем внешнее оформление каталога,
        * чтобы поиск начинался сразу после шапки.
        */
@@ -1201,13 +1120,6 @@
         width:100%;
         min-width:0;
         padding:12px 14px;
-      }
-
-      /*
-       * Убираем фильтры «Все» и «TV».
-       */
-      .chips{
-        display:none;
       }
 
       .grid-videos{
@@ -1491,34 +1403,10 @@
       aria-label="Архив видео"
     >
       <div class="section-head">
-        <div>
-          <h2>Все видео</h2>
-        </div>
-
-        <a
-          class="more"
-          href="#"
-          id="loadMore"
-        >
-          Показать ещё →
-        </a>
+        <h2>Все видео</h2>
       </div>
 
       <div class="panel" aria-label="Каталог видео">
-        <div class="panel-head">
-          <div class="left">
-            <b>Каталог</b>
-            <span id="updatedLabel">—</span>
-          </div>
-
-          <span
-            class="count-label"
-            id="countLabel"
-          >
-            0
-          </span>
-        </div>
-
         <div class="panel-body">
           <div
             class="filters-top"
@@ -1532,25 +1420,6 @@
               aria-label="Поиск по видео"
             />
 
-            <div
-              class="chips"
-              id="rubChips"
-              aria-label="Рубрики"
-            >
-              <span
-                class="chip active"
-                data-rub="all"
-              >
-                Все
-              </span>
-
-              <span
-                class="chip"
-                data-rub="TV"
-              >
-                TV
-              </span>
-            </div>
           </div>
 
           <div
@@ -1560,24 +1429,11 @@
         </div>
       </div>
 
-      <!--
-        На мобильных заголовок секции скрыт,
-        поэтому отдельная кнопка под карточками
-        позволяет загружать следующие видео.
-      -->
       <div
-        id="mobileLoadMoreWrap"
-        style="
-          display:none;
-          margin-top:14px;
-          text-align:center;
-        "
+        id="loadMoreWrap"
+        style="display:none; margin-top:14px; text-align:center;"
       >
-        <a
-          class="more"
-          href="#"
-          id="mobileLoadMore"
-        >
+        <a class="more" href="#" id="loadMore">
           Показать ещё →
         </a>
       </div>
@@ -1631,8 +1487,7 @@
       new Date().getFullYear();
 
     const state = {
-      q:"",
-      rub:"all"
+      q:""
     };
 
     let allVideos = [];
@@ -1649,17 +1504,8 @@
     const loadMore =
       document.getElementById("loadMore");
 
-    const mobileLoadMore =
-      document.getElementById("mobileLoadMore");
-
-    const mobileLoadMoreWrap =
-      document.getElementById("mobileLoadMoreWrap");
-
-    const countLabel =
-      document.getElementById("countLabel");
-
-    const updatedLabel =
-      document.getElementById("updatedLabel");
+    const loadMoreWrap =
+      document.getElementById("loadMoreWrap");
 
     const modal =
       document.getElementById("modal");
@@ -1862,26 +1708,11 @@
           .toLowerCase()
           .includes(query);
 
-      const matchesRubric =
-        state.rub === "all" ||
-        (video.rubric || "TV") === state.rub;
-
-      return matchesQuery && matchesRubric;
+      return matchesQuery;
     }
 
     function syncLoadMoreButtons(hasMore){
-      const isMobile =
-        window.matchMedia("(max-width: 720px)").matches;
-
-      loadMore.style.display =
-        !isMobile && hasMore
-          ? ""
-          : "none";
-
-      mobileLoadMoreWrap.style.display =
-        isMobile && hasMore
-          ? "block"
-          : "none";
+      loadMoreWrap.style.display = hasMore ? "block" : "none";
     }
 
     function renderArchive(reset){
@@ -1892,9 +1723,6 @@
 
       const filtered =
         allVideos.filter(matches);
-
-      countLabel.textContent =
-        `${filtered.length} материалов`;
 
       const slice =
         filtered.slice(
@@ -2039,33 +1867,6 @@
       }
     );
 
-    document
-      .getElementById("rubChips")
-      .addEventListener(
-        "click",
-        event => {
-          const chip =
-            event.target.closest(".chip");
-
-          if(!chip){
-            return;
-          }
-
-          document
-            .querySelectorAll("#rubChips .chip")
-            .forEach(item => {
-              item.classList.remove("active");
-            });
-
-          chip.classList.add("active");
-
-          state.rub =
-            chip.dataset.rub;
-
-          renderArchive(true);
-        }
-      );
-
     vQ.addEventListener(
       "input",
       () => {
@@ -2082,11 +1883,6 @@
     }
 
     loadMore.addEventListener(
-      "click",
-      handleLoadMore
-    );
-
-    mobileLoadMore.addEventListener(
       "click",
       handleLoadMore
     );
@@ -2146,16 +1942,6 @@
             loadJson("/content/tv/videos.json"),
             loadJson("/content/home/videoOfDay.json")
           ]);
-
-        updatedLabel.textContent =
-          tv?.updatedAt
-            ? (
-                "Обновлено: " +
-                tv.updatedAt
-                  .replace("T", " ")
-                  .replace("Z", "")
-              )
-            : "—";
 
         allVideos =
           Array.isArray(tv?.items)
