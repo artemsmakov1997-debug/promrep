@@ -1095,6 +1095,63 @@
         transform:none !important;
       }
     }
+  
+    /* Keep desktop navigation fixed when the search field is absent. */
+    @media (min-width:981px){
+      html{
+        scrollbar-gutter:stable;
+      }
+
+      .topbar{
+        display:grid;
+        grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);
+        align-items:center;
+        column-gap:16px;
+      }
+
+      .topbar > .brand{
+        min-width:0;
+        justify-self:start;
+      }
+
+      .topbar > .nav-desktop{
+        justify-self:center;
+        flex-wrap:nowrap;
+      }
+
+      .topbar > .actions{
+        width:100%;
+        min-width:0;
+        justify-self:end;
+        justify-content:flex-end;
+      }
+
+      .topbar > .actions .search{
+        width:auto;
+        min-width:0;
+        flex:0 1 260px;
+      }
+
+      .topbar > .actions .themeBtn{
+        flex:0 0 auto;
+        padding:10px 11px;
+      }
+    }
+
+    @media (min-width:981px) and (max-width:1100px){
+      .topbar{
+        column-gap:10px;
+      }
+
+      .topbar > .nav-desktop{
+        gap:12px;
+      }
+
+      .topbar > .brand .t strong{
+        font-size:12px;
+        letter-spacing:.8px;
+      }
+    }
   </style>
 </head>
 
