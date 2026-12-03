@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-03T14:45:40.964Z",
-  "total": 3307,
+  "updatedAt": "2026-12-03T15:01:12.973Z",
+  "total": 3308,
   "feedSize": 30,
   "archiveGrouping": "month",
   "complete": true,
@@ -9,13 +9,13 @@
     {
       "file": "feed.json",
       "count": 30,
-      "newestDate": 1796306401,
-      "oldestDate": 1796115603
+      "newestDate": 1796310001,
+      "oldestDate": 1796119203
     },
     {
       "file": "archive/2026-12.json",
-      "count": 33,
-      "newestDate": 1796306401,
+      "count": 34,
+      "newestDate": 1796310001,
       "oldestDate": 1796104802
     },
     {
