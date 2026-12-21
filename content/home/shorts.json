@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T14:08:28.223Z",
+  "updatedAt": "2026-12-21T14:38:23.611Z",
   "items": [
     {
       "title": "Clip by @promrep",
@@ -7,7 +7,7 @@
       "thumb": "https://sun9-85.userapi.com/impg/rVaDOHSH_4NtGeMcUEVBjLNbHyCwJhL1ULBLJw/kstKoMHs-ms.jpg?quality=90&proxy=1&sign=7a4d055bc74fefb26856f9ed4e0c1ef1&c_uniq_tag=8eOwzORkt3DAAECfWKyk5RAgGaoKCd5rhnRa5BMRGBU&type=video_thumb",
       "duration": "0:30",
       "date": 1797811200,
-      "views": 93,
+      "views": 106,
       "description": "",
       "ownerId": -234602001,
       "id": 456240607,
@@ -19,7 +19,7 @@
       "thumb": "https://sun9-16.userapi.com/impg/B89z-UPs8FDheou_bdfNvik9zeTQOlIhwGy_nA/7Xe86Kz3vDI.jpg?quality=90&proxy=1&sign=d2d28bcd4a23923245e2c615034caea2&c_uniq_tag=ztkQA4zUZZuVLa4Ash8mAfSJ8O6RN51Cij5QG5E2HXo&type=video_thumb",
       "duration": "0:24",
       "date": 1797724800,
-      "views": 613,
+      "views": 614,
       "description": "",
       "ownerId": -234602001,
       "id": 456240601,
@@ -43,7 +43,7 @@
       "thumb": "https://sun9-87.userapi.com/impg/WfCJAQPhtXUqZdfOpC7hC7T8r40FUbNFN9WGDg/oIOExsEtibU.jpg?quality=90&proxy=1&sign=111f9a26b6cd4734fd23053999b0f97f&c_uniq_tag=6iqnRzWyNFDTvEf6w-wQ8YiBsPyl-8CQg9A4vkiINWI&type=video_thumb",
       "duration": "0:28",
       "date": 1796774400,
-      "views": 42530,
+      "views": 42646,
       "description": "",
       "ownerId": -234602001,
       "id": 456240565,
@@ -156,6 +156,42 @@
       "ownerId": -234602001,
       "id": 456240516,
       "embedUrl": "https://vk.com/video_ext.php?oid=-234602001&id=456240516"
+    },
+    {
+      "title": "Clip by @promrep",
+      "href": "https://vk.com/video-234602001_456240478",
+      "thumb": "https://iv.okcdn.ru/getVideoPreview?id=18669775555181&idx=2&type=39&tkn=IV99ZISD8Tlt3I7W1-R_QCWBX2M&fn=vid_u&scl=4",
+      "duration": "0:27",
+      "date": 1792195200,
+      "views": 780,
+      "description": "",
+      "ownerId": -234602001,
+      "id": 456240478,
+      "embedUrl": "https://vk.com/video_ext.php?oid=-234602001&id=456240478"
+    },
+    {
+      "title": "Clip by @promrep",
+      "href": "https://vk.com/video-234602001_456240477",
+      "thumb": "https://iv.okcdn.ru/getVideoPreview?id=19343649540728&idx=0&type=39&tkn=ZmTvjGYpo4EldoktpYkCeinLJPk&fn=vid_u&scl=4",
+      "duration": "0:25",
+      "date": 1792108800,
+      "views": 1067,
+      "description": "",
+      "ownerId": -234602001,
+      "id": 456240477,
+      "embedUrl": "https://vk.com/video_ext.php?oid=-234602001&id=456240477"
+    },
+    {
+      "title": "Clip by @promrep",
+      "href": "https://vk.com/video-234602001_456240466",
+      "thumb": "https://iv.okcdn.ru/getVideoPreview?id=20233809693309&idx=0&type=39&tkn=7a4UaKISb9KIZ52_8GvJHC_C9U8&fn=vid_u&scl=4",
+      "duration": "0:27",
+      "date": 1791849600,
+      "views": 1008,
+      "description": "",
+      "ownerId": -234602001,
+      "id": 456240466,
+      "embedUrl": "https://vk.com/video_ext.php?oid=-234602001&id=456240466"
     },
     {
       "title": "Clip by @promrep",
